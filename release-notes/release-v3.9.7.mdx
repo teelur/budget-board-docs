@@ -1,0 +1,20 @@
+---
+title: "Release v3.9.7"
+---
+
+:::note[Database update]
+This release changes the database. Migrations run automatically by default. If you set `AUTO_UPDATE_DB=false`, apply the migration when you upgrade.
+:::
+
+## New Features
+
+- A parent budget can now [follow the total of its subcategory budgets](/docs/features/budgets#parent-budgets), going down as well as up.
+- The auto-categorizer can now be [run on existing uncategorized transactions](/docs/features/transactions/auto-categorization#categorizing-existing-transactions).
+
+## Improvements and Fixes
+
+- Fixed scheduled SimpleFIN syncs failing when a redirect was slow.
+- Added more detail to SimpleFIN sync errors in the server log.
+- Fixed editing a goal's monthly contribution.
+- Fixed the sidebar briefly appearing on mobile Safari when a page loads.
+- Health checks no longer fill the server log.
