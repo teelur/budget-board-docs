@@ -8,7 +8,29 @@ const config: Config = {
   title: "Budget Board",
   tagline:
     "A simple app for tracking monthly spending and working towards financial goals.",
-  favicon: "img/budgetBoardIcon.svg",
+  favicon: "img/favicon.svg",
+
+  headTags: [
+    {
+      tagName: "link",
+      attributes: {
+        rel: "icon",
+        href: "/img/favicon.ico",
+        sizes: "16x16 24x24 32x32 48x48",
+      },
+    },
+    {
+      tagName: "link",
+      attributes: {
+        rel: "apple-touch-icon",
+        href: "/img/apple-touch-icon.png",
+      },
+    },
+    {
+      tagName: "meta",
+      attributes: { name: "theme-color", content: "#1c3b2f" },
+    },
+  ],
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {
@@ -92,13 +114,12 @@ const config: Config = {
   ],
 
   themeConfig: {
-    // Replace with your project's social card
-    image: "img/budgetBoardIcon.svg",
+    image: "img/apple-touch-icon.png",
     navbar: {
-      title: "Budget Board",
+      // The header logo includes the name, so there is no separate title.
       logo: {
-        alt: "Budget Board Logo",
-        src: "img/budgetBoardIcon.svg",
+        alt: "Budget Board",
+        src: "img/header.svg",
       },
       items: [
         {

@@ -1,34 +1,60 @@
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap");
 
-/**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
+/*
+ * Site-wide theme. Colors match budgetBoardColors in Budget Board UI, and the
+ * fonts match the app.
  */
-
-/* You can override the default Infima variables here. */
 :root {
   --ifm-font-family-base: "IBM Plex Sans", sans-serif;
   --ifm-heading-font-family: "Plus Jakarta Sans", sans-serif;
-  --ifm-color-primary: #3c6ebe;
-  --ifm-color-primary-dark: #3562b0;
-  --ifm-color-primary-darker: #3059a8;
-  --ifm-color-primary-darkest: #274c8e;
-  --ifm-color-primary-light: #4a78c8;
-  --ifm-color-primary-lighter: #5481cc;
-  --ifm-color-primary-lightest: #6891d4;
+  --ifm-color-primary: #2f5d4a;
+  --ifm-color-primary-dark: #2a5443;
+  --ifm-color-primary-darker: #284f3f;
+  --ifm-color-primary-darkest: #214134;
+  --ifm-color-primary-light: #346651;
+  --ifm-color-primary-lighter: #366b55;
+  --ifm-color-primary-lightest: #3e7a61;
+  --bb-primary-content: #f4f1e8;
+  --ifm-background-color: #e8dac9;
+  --ifm-background-surface-color: #f8f1e8;
+  --ifm-navbar-background-color: #f8f1e8;
+  --ifm-font-color-base: #242321;
+  --ifm-heading-color: #242321;
+  --ifm-footer-background-color: #1c3b2f;
   --ifm-code-font-size: 95%;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
 [data-theme="dark"] {
-  --ifm-color-primary: #7aa3e0;
-  --ifm-color-primary-dark: #6c96da;
-  --ifm-color-primary-darker: #638fd6;
-  --ifm-color-primary-darkest: #5079c3;
-  --ifm-color-primary-light: #88ade4;
-  --ifm-color-primary-lighter: #93b3e7;
-  --ifm-color-primary-lightest: #a5c2ed;
+  --ifm-color-primary: #9dccb3;
+  --ifm-color-primary-dark: #8ac2a5;
+  --ifm-color-primary-darker: #80bd9e;
+  --ifm-color-primary-darkest: #60ac86;
+  --ifm-color-primary-light: #b0d6c1;
+  --ifm-color-primary-lighter: #badbc9;
+  --ifm-color-primary-lightest: #d8ebe1;
+  --bb-primary-content: #1c3b2f;
+  --ifm-background-color: #1a1612;
+  --ifm-background-surface-color: #24211d;
+  --ifm-navbar-background-color: #24211d;
+  --ifm-font-color-base: #f2f0eb;
+  --ifm-heading-color: #f2f0eb;
+  --ifm-footer-background-color: #192d24;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+.footer--dark {
+  --ifm-footer-background-color: #1c3b2f;
+}
+
+/* The logo guide sizes the header logo at 240px, or 180px on mobile. */
+.navbar__logo {
+  height: auto;
+  width: 240px;
+}
+
+@media (max-width: 996px) {
+  .navbar__logo {
+    width: 180px;
+  }
 }

@@ -12,11 +12,7 @@ function Hero() {
   return (
     <header className={styles.hero}>
       <div className={styles.heroInner}>
-        <img
-          src="img/budgetBoardLogo.svg"
-          alt="Budget Board Logo"
-          className={styles.logo}
-        />
+        <img src="img/logo.svg" alt="Budget Board" className={styles.logo} />
         <p className={styles.tagline}>{siteConfig.tagline}</p>
         <div className={styles.buttons}>
           <Link className={styles.buttonPrimary} to={quickStartUrl}>

@@ -19,7 +19,9 @@
 }
 
 .logo {
-  height: 120px;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
   margin-bottom: 2rem;
 }
 
@@ -42,14 +44,14 @@
   font-weight: 600;
   font-size: 1rem;
   background-color: var(--ifm-color-primary);
-  color: #fff;
+  color: var(--bb-primary-content);
   text-decoration: none;
   transition: background-color 0.2s;
 }
 
 .buttonPrimary:hover {
   background-color: var(--ifm-color-primary-dark);
-  color: #fff;
+  color: var(--bb-primary-content);
   text-decoration: none;
 }
 
@@ -68,7 +70,7 @@
 
 .buttonSecondary:hover {
   background-color: var(--ifm-color-primary);
-  color: #fff;
+  color: var(--bb-primary-content);
   text-decoration: none;
 }
 
