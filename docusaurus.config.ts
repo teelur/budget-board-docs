@@ -47,7 +47,7 @@ const config: Config = {
           sidebarPath: "./sidebars.ts",
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
-          editUrl: "https://github.com/teelur/budget-board-docs/tree/main/",
+          editUrl: "https://github.com/teelur/budget-board-docs/edit/main/",
         },
         blog: false,
         theme: {
@@ -65,7 +65,7 @@ const config: Config = {
         path: "release-notes",
         routeBasePath: "docs/release-notes",
         sidebarPath: "./sidebarsReleaseNotes.ts",
-        editUrl: "https://github.com/teelur/budget-board-docs/tree/main/",
+        editUrl: "https://github.com/teelur/budget-board-docs/edit/main/",
       },
     ],
     [

@@ -75,10 +75,10 @@ The following options allow you to customize authentication behavior.
 
 These settings allow you to customize the behavior of the Budget Board server.
 
-| Option                     | Details                                                                                                                                                                                  |
-| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `AUTO_UPDATE_DB`           | Set to `true` to enable automatic database migrations when the server starts.                                                                                                            |
-| `DISABLE_AUTO_SYNC`        | Set to `true` to disable automatic syncs.                                                                                                                                                |
-| `SYNC_INTERVAL_HOURS`      | The number of hours between automatic syncs. If not specified, this defaults to 8 hours.                                                                                                 |
-| `DISABLE_UPDATE_CHECK`     | Set to `true` to turn off the check for new app releases.                                                                                                                                |
-| `ALLOWED_OUTBOUND_TARGETS` | Hosts, IP addresses, or CIDR ranges the server may connect to, separated by commas. `*` allows any. Defaults to the SimpleFIN Bridge hosts. SimpleFIN only connects to public addresses. |
+| Option                     | Details                                                                                                                                                                                                             |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `AUTO_UPDATE_DB`           | Set to `true` to enable automatic database migrations when the server starts.                                                                                                                                       |
+| `DISABLE_AUTO_SYNC`        | Set to `true` to disable automatic syncs.                                                                                                                                                                           |
+| `SYNC_INTERVAL_HOURS`      | The number of hours between automatic syncs. If not specified, this defaults to 8 hours.                                                                                                                            |
+| `DISABLE_UPDATE_CHECK`     | Set to `true` to turn off the check for new app releases.                                                                                                                                                           |
+| `ALLOWED_OUTBOUND_TARGETS` | Hosts, IP addresses, or CIDR ranges the server may connect to, separated by commas. `*` allows any address that isn't blocked. Defaults to the SimpleFIN Bridge hosts. SimpleFIN only connects to public addresses. |
