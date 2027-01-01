@@ -2,10 +2,18 @@ on:
   pull_request:
     paths:
       - "docs/**"
+      - "release-notes/**"
+      - "versioned_docs/**"
+      - "versioned_sidebars/**"
+      - "versions.json"
       - "src/**"
       - "static/**"
+      - "scripts/**"
+      - "package.json"
       - "yarn.lock"
       - "docusaurus.config.ts"
+      - "sidebars.ts"
+      - "sidebarsReleaseNotes.ts"
       - ".github/workflows/pr-build.yml"
   workflow_dispatch:
 jobs:

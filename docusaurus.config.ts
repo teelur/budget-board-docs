@@ -47,13 +47,41 @@ const config: Config = {
           sidebarPath: "./sidebars.ts",
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
-          editUrl: "https://github.com/teelur/budget-board-docs",
+          editUrl: "https://github.com/teelur/budget-board-docs/edit/main/",
         },
         blog: false,
         theme: {
           customCss: "./src/css/custom.css",
         },
       } satisfies Preset.Options,
+    ],
+  ],
+
+  plugins: [
+    [
+      "@docusaurus/plugin-content-docs",
+      {
+        id: "release-notes",
+        path: "release-notes",
+        routeBasePath: "docs/release-notes",
+        sidebarPath: "./sidebarsReleaseNotes.ts",
+        editUrl: "https://github.com/teelur/budget-board-docs/edit/main/",
+      },
+    ],
+    [
+      "@docusaurus/plugin-client-redirects",
+      {
+        redirects: [
+          {
+            from: "/docs/deploy/configuration/migration-guides/v2.x-to-v3.x-migration",
+            to: "/docs/deploy/upgrading/v2.x-to-v3.x-migration",
+          },
+          {
+            from: "/docs/ai-disclosure",
+            to: "/docs/contributing/ai-disclosure",
+          },
+        ],
+      },
     ],
   ],
 
@@ -72,6 +100,13 @@ const config: Config = {
           sidebarId: "docs",
           position: "left",
           label: "Docs",
+        },
+        {
+          type: "docSidebar",
+          sidebarId: "releaseNotes",
+          docsPluginId: "release-notes",
+          position: "left",
+          label: "Release Notes",
         },
         {
           href: "https://demo.budgetboard.net",

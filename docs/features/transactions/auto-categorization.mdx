@@ -8,12 +8,12 @@ The auto-categorization feature uses machine learning to predict the category of
 The auto-categorization feature is trained on previously categorized transactions, so it is recommended to categorize a good number of transactions manually first to provide a strong training dataset for the model.
 :::
 
-To set up auto-categorization:
+To set up auto-categorization, open `Auto-Categorizer` under `Transactions` in the sidebar:
 
-1. Navigate to the `Settings` page and find the `Auto-Categorization` settings under the `Advanced Settings` section.
-2. Train the machine learning model by clicking the `Train Model` button. This may take a few minutes depending on the amount of transaction data you have and the performance of your machine.
-3. Once the model training is complete, you can enable auto-categorization by clicking the toggle button.
-4. Auto-categorization is now enabled, and new transactions will be automatically categorized.
+1. Click `Train Auto-Categorizer`. You can limit training to a date range, or leave it empty to use all transactions. Training may take a few minutes.
+2. Once training is complete, enable the `Auto-Categorizer`.
+
+New transactions will now be categorized automatically.
 
 :::note
 Auto-categorization is only applied to transactions imported via external provider sync or CSV import.
@@ -29,4 +29,4 @@ When making a prediction, the machine learning model will have a confidence leve
 The confidence threshold setting allows you to specify a minimum confidence level for auto-categorization.
 If the model's confidence in its prediction is below the threshold, the transaction will not be auto-categorized and will instead be left uncategorized for manual review.
 
-To configure this threshold, navigate to the `Settings` page and find the `Auto-Categorization` settings under the `Advanced Settings` section. You can adjust the confidence level with the `Auto-Categorizer Minimum Probability` setting.
+Set it with `Auto-Categorizer Minimum Probability` on the same page.

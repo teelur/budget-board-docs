@@ -13,8 +13,9 @@ const docsDir = join(__dirname, "..", "docs");
 const REMOTE_DOCS = [
   {
     url: "https://raw.githubusercontent.com/teelur/budget-board/main/AI-DISCLOSURE.md",
-    dest: "ai-disclosure.md",
-    frontmatter: "---\nsidebar_label: AI Disclosure\n---\n\n",
+    dest: "contributing/ai-disclosure.md",
+    frontmatter:
+      "---\nsidebar_label: AI Disclosure\ncustom_edit_url: https://github.com/teelur/budget-board/edit/main/AI-DISCLOSURE.md\n---\n\n",
   },
 ];
 

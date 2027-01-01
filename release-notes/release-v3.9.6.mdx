@@ -1,0 +1,17 @@
+---
+title: "Release v3.9.6"
+---
+
+:::warning[Before upgrading]
+Check any [automatic rules](/docs/features/transactions/automatic-rules) that match merchant names with a regular expression:
+
+- Lookarounds (such as `(?!...)` or `(?<=...)`) and backreferences (such as `\1`) are no longer supported.
+- Patterns are limited to 256 characters.
+
+A rule that breaks either limit is skipped during sync, with an error in the server log, until you edit or delete it. Your other rules still run.
+:::
+
+## Improvements and Fixes
+
+- Fixed a security issue where a crafted regular expression in an automatic rule could overload the server and stall syncing for all users.
+- Fixed the monthly average in the spending and income charts being too high when a past month was selected. Thanks to @monlex13.

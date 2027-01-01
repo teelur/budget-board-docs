@@ -127,7 +127,7 @@ const FEATURES: FeatureItem[] = [
       {
         label: "Multiple Languages",
         description:
-          "Selectable languages include English, German, French, and Simplified Chinese.",
+          "Selectable languages include English, German, French, Indonesian, Italian, Brazilian Portuguese, Russian, and Simplified Chinese.",
       },
       {
         label: "Localized Formats",
