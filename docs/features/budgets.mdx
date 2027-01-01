@@ -11,6 +11,17 @@ To create a new budget, click the plus icon in the top-right of the `Budgets` pa
   - Child-category budgets are tracked separately and roll up into the parent category's total.
 - **Amount**: Specify the target amount for the budget.
 
+### Parent Budgets
+
+To have a parent budget follow the total of its subcategory budgets, edit the parent budget and turn on `Auto-update to match subcategories`.
+
+- While it's on, the parent amount goes up and down with its subcategories, and you can't type it in.
+- While it's off, the parent is raised if its subcategories exceed it, but never lowered.
+
+It starts on for parent budgets created automatically when you budget a subcategory, unless the category's previous budget has it off. It starts off for parent budgets you add yourself and for budgets created before v3.9.7.
+
+The setting applies to the month you're editing and carries into budgets created for later months. Months that already have budgets don't change. A parent with no subcategory budgets keeps its amount.
+
 ## Tracking Progress
 
 ### Budget Types
