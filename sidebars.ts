@@ -31,14 +31,12 @@ const sidebars: SidebarsConfig = {
           items: [
             "deploy/configuration/email-sender",
             "deploy/configuration/oidc-authentication",
-            {
-              type: "category",
-              label: "Migration Guides",
-              items: [
-                "deploy/configuration/migration-guides/v2.x-to-v3.x-migration",
-              ],
-            },
           ],
+        },
+        {
+          type: "category",
+          label: "Upgrading",
+          items: ["deploy/upgrading/v2.x-to-v3.x-migration"],
         },
         "deploy/versions",
       ],
@@ -46,28 +44,9 @@ const sidebars: SidebarsConfig = {
     {
       type: "category",
       label: "Features",
+      link: { type: "generated-index", slug: "/features" },
       items: [
-        {
-          type: "category",
-          label: "Importing Data",
-          items: [
-            {
-              type: "category",
-              label: "External Providers",
-              link: {
-                type: "doc",
-                id: "features/importing-data/external-providers/index",
-              },
-              items: [
-                "features/importing-data/external-providers/simplefin",
-                "features/importing-data/external-providers/lunchflow",
-              ],
-            },
-            "features/importing-data/csv-import",
-          ],
-        },
         "features/dashboard",
-        "features/trends",
         "features/accounts",
         "features/assets",
         {
@@ -80,47 +59,38 @@ const sidebars: SidebarsConfig = {
             "features/transactions/auto-categorization",
           ],
         },
+        {
+          type: "category",
+          label: "Importing Data",
+          link: {
+            type: "generated-index",
+            slug: "/features/importing-data",
+          },
+          items: [
+            "features/importing-data/csv-import",
+            {
+              type: "category",
+              label: "External Providers",
+              link: {
+                type: "doc",
+                id: "features/importing-data/external-providers/index",
+              },
+              items: [
+                "features/importing-data/external-providers/simplefin",
+                "features/importing-data/external-providers/lunchflow",
+              ],
+            },
+          ],
+        },
         "features/budgets",
         "features/goals",
+        "features/trends",
       ],
     },
     {
       type: "category",
       label: "Contributing",
-      items: ["contributing/translations"],
-    },
-    {
-      type: "doc",
-      id: "ai-disclosure",
-      label: "AI Disclosure",
-    },
-    {
-      type: "category",
-      label: "Release Notes",
-      items: [
-        "release-notes/release-v3.9.2",
-        "release-notes/release-v3.9.1",
-        "release-notes/release-v3.9.0",
-        "release-notes/release-v3.8.0",
-        "release-notes/release-v3.7.0",
-        "release-notes/release-v3.6.0",
-        "release-notes/release-v3.5.0",
-        "release-notes/release-v3.4.0",
-        "release-notes/release-v3.3.1",
-        "release-notes/release-v3.3.0",
-        "release-notes/release-v3.2.4",
-        "release-notes/release-v3.2.3",
-        "release-notes/release-v3.2.2",
-        "release-notes/release-v3.2.1",
-        "release-notes/release-v3.2.0",
-        "release-notes/release-v3.1.6",
-        "release-notes/release-v3.1.5",
-        "release-notes/release-v3.1.4",
-        "release-notes/release-v3.1.3",
-        "release-notes/release-v3.1.2",
-        "release-notes/release-v3.1.1",
-        "release-notes/release-v3.1.0",
-      ],
+      items: ["contributing/translations", "contributing/ai-disclosure"],
     },
   ],
 };

@@ -20,7 +20,7 @@ This was done to allow you to tweak the layout for each mode independently witho
 If you would like to generate the mobile layout based on the current desktop layout, you can use the `Reset to Desktop Order` button in the toolbar.
 :::
 
-### Widgets
+## Widgets
 
 Widgets can be added to the dashboard from the `Add Widget` menu in the Edit Dashboard toolbar.
 Once added, widgets can be moved around by dragging the widget and resized by dragging the bottom right corner.
@@ -37,28 +37,47 @@ Each line will aggregate values that can be grouped by the following criteria:
 
 ### Metrics Widget
 
-The Metrics widget can be used to track a number of different financial metrics, such as total spending for the month, goal progress, budget totals, and more.
-You can specify the data calculation using the following format:
+The Metrics widget shows numbers calculated from your data. Write text containing one or more expressions:
 
 ```
 @source.metric(period, key=value)
 ```
 
-There is a detailed syntax reference in the configuration dialog.
+For example, `Spent @transactions.sum(this_month, type=expense) this month`.
 
-Transaction metrics can be limited to a specific account with the `account` parameter. Use an account name as its value:
+| Source         | Metrics                                                                | Parameters                                                      |
+| -------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------- |
+| `transactions` | `sum`, `count`, `avg`                                                  | Optional: `type` (`income` or `expense`), `category`, `account` |
+| `budgets`      | `total`, `spent`, `remaining`, `percent_used`                          | Required: `category`                                            |
+| `goals`        | `percent_complete`, `current_amount`, `target`, `monthly_contribution` | Required: `name`                                                |
+| `accounts`     | `balance`                                                              | Required: `name` or `type` (account type)                       |
+
+Parameter values are names as they appear in the app:
 
 ```
-@transactions.sum(this_month, account=Checking)
+@budgets.remaining(this_month, category=Groceries)
+@goals.percent_complete(name=Vacation)
+@accounts.balance(name=Checking)
 ```
 
-The Metrics widget also supports custom date ranges, allowing you to define more precise periods for the data calculation instead of relying only on the standard periods.
+#### Periods
 
-#### Period Schema
+Transaction and budget metrics accept `this_month` (the default), `last_month`, `this_year`, `last_3_months`, `last_6_months`, `last_12_months`, or `all_time`.
 
-The `period` argument can be a named period, or a custom range with `start` and `end` values. A period boundary can use a relative period, an indexed period, and a boundary position such as `start`, `end`, or a day number.
+Transaction metrics also accept a custom range with `start` and `end`. Both dates are included.
 
-Use a named period when the built-in period is sufficient. Use `start` and `end` when the metric needs a custom range. Indexed periods use an offset from the current period. A numeric boundary selects a day within the period, while `:start` and `:end` select the beginning and end boundaries.
+```
+@transactions.sum(start=last_month:16, end=this_month:15, type=expense)
+```
+
+| Date                            | Meaning                                     |
+| ------------------------------- | ------------------------------------------- |
+| `today`                         | Today                                       |
+| `this_month:16`                 | The 16th of this month                      |
+| `last_month:end`                | The last day of last month                  |
+| `month[-2]:start`               | The first day of the month two months ago   |
+| `week[-1]:start`, `week[0]:end` | Last week's Sunday and this week's Saturday |
+| `year[0]:start`                 | The first day of this year                  |
 
 ### Accounts Widget
 
@@ -73,8 +92,8 @@ This widget shows transactions that do not have a category assigned.
 
 This widget compares your running transaction total for the current month with the previous month. Open the widget settings to choose categories to include. If no categories are selected, choose whether to show **Spending** or **Income**.
 
-You can add multiple Transaction Trends widgets and configure each one separately. The same chart is available on the [Trends page](/docs/features/trends).
+You can add multiple Transaction Trends widgets and configure each one separately. The same chart is available on the [Trends page](./trends.mdx).
 
-### Cash Flow Sankey Chart Widget
+### Flows Widget
 
-The Cash Flow Sankey Chart visualizes the flow of money between transaction categories. The same chart is also available on the [Trends page](/docs/features/trends).
+The Flows widget is a Sankey diagram that visualizes the flow of money between transaction categories. The same chart is also available on the [Trends page](./trends.mdx).

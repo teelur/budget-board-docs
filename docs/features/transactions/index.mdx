@@ -8,7 +8,7 @@ Transactions can include a free-form note and one or more tags. You can add them
 
 Use the tag filter on the `Transactions` page to find transactions with particular tags. You can also use [Automatic Rules](./automatic-rules.mdx) to add tags to matching transactions.
 
-When importing transactions from a CSV file, you can map a `Notes` column to the transaction's note field. See [Import via CSV](/docs/features/importing-data/csv-import).
+When importing transactions from a CSV file, you can map a `Notes` column to the transaction's note field. See [Import via CSV](../importing-data/csv-import.mdx).
 
 ## Transfer Transactions
 
@@ -32,9 +32,7 @@ The source and destination accounts must be different, and deleted accounts cann
 
 ## Recurring Transactions
 
-The `Transactions` page includes a sub-page for creating and managing recurring transactions. You can define recurring transaction rules using the amount, frequency, and category, then mark matching transactions as recurring.
-
-Budget Board uses recurring transactions to predict future occurrences. These predictions are shown on the `Budgets` page as an estimate of spending for the month ahead. See [Recurring Transactions](/docs/features/transactions/recurring-transactions) for details.
+Recurring rules predict future transactions, which appear on the `Budgets` page. See [Recurring Transactions](./recurring-transactions.mdx).
 
 ## Transaction Categorization
 
@@ -71,21 +69,11 @@ To create custom categories, open `Categories` from the Transactions section of 
 When creating a category, you can specify whether it is an `income` or `expense` category. This is used to determine how transactions in that category contribute to your budgets and financial metrics.
 
 :::tip
-If you would like to disable the built-in default categories, you can do so under the `Advanced Settings` section on the `Settings` page.
+If you would like to disable the built-in default categories, you can do so on the same `Categories` page.
 :::
 
 ### Assigning Categories
 
-There are a few ways to assign categories to transactions.
-
-#### Manually
-
-Clicking on a transaction will allow you to select a category from the dropdown.
-
-#### Automatic Rules
-
-Automatic rules can be used to apply categories to transactions based on a specified set of conditions. See the [Automatic Rules](./automatic-rules.mdx) page for details.
-
-#### Auto-Categorization
-
-The auto-categorization feature uses machine learning to predict the category of a transaction based on previously categorized transactions. See the [Auto-Categorization](./auto-categorization.mdx) page for details.
+- **Manually**: Click a transaction and select a category from the dropdown.
+- **[Automatic Rules](./automatic-rules.mdx)**: Set categories on transactions that match your conditions.
+- **[Auto-Categorization](./auto-categorization.mdx)**: Predict categories from your previously categorized transactions.

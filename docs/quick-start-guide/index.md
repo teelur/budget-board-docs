@@ -28,10 +28,6 @@ Now that you have set up your user account, the next step is to start creating y
 
 See the [Accounts](../features/accounts.mdx) page for details on how to add accounts.
 
-:::tip
-If you would like to sync data from an external provider like SimpleFIN or LunchFlow, we will set up that connection later. You will still need to create accounts for them here, and we will link them to the external provider later.
-:::
-
 ## Add Assets
 
 Track non-account-based assets like property or vehicles. See the [Assets](../features/assets.mdx) page for details.
@@ -42,11 +38,11 @@ Now that your financial accounts have been added, you can add transactions. Ther
 
 ### Sync via External Providers
 
-When an account is linked to an external provider (e.g., SimpleFIN, LunchFlow, etc.), transactions will be added automatically during the sync process.
+To import transactions from your bank automatically, connect [SimpleFIN](../features/importing-data/external-providers/simplefin.mdx) or [LunchFlow](../features/importing-data/external-providers/lunchflow.mdx). Then, on the `External Accounts` page, link each external account to an account you created above. Transactions are added on each sync.
 
 ### Import via CSV
 
-If your bank provides transaction data in CSV format or you are migrating from another application, you can import transaction data via CSV. See [Import via CSV](/docs/features/importing-data/csv-import) for details.
+If your bank provides transaction data in CSV format or you are migrating from another application, you can import transaction data via CSV. See [Import via CSV](../features/importing-data/csv-import.mdx) for details.
 
 ### Manually Create Transactions
 
