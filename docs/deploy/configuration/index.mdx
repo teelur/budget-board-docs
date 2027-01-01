@@ -27,7 +27,7 @@ These are general configuration options for the `budget-board-db` container.
 :::info
 If you are using the included postgresql container, the only value you need to set is `POSTGRES_PASSWORD`. The other values will default to the correct values for the included container.
 
-If you are using an external database, you will need to set all of these values to match your database configuration.
+If you are using an external database, you will need to set all of these values to match your database configuration. Also set `idle_in_transaction_session_timeout` to `10min` on that server, so an abandoned connection can't block database migrations.
 :::
 
 | Option              | Details                                                                                                                                                                                               |
@@ -71,14 +71,43 @@ The following options allow you to customize authentication behavior.
 | `DISABLE_LOCAL_AUTH` | Set to `true` to disable local authentication. This is only recommended for deployments that use an external authentication provider (i.e. OIDC). |
 | `DISABLE_NEW_USERS`  | Set to `true` to prevent new user registrations.                                                                                                  |
 
+### Superuser
+
+One account is the superuser. It [manages other users](../../administration/users.mdx) and [database backups](../../administration/backups.mdx) from `Settings`. The first account created becomes the superuser.
+
+| Option                         | Details                                                                                                                                       |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SUPERUSER_BOOTSTRAP_USERNAME` | Only needed when a database has several accounts and no superuser, such as when [upgrading from v3](../upgrading/v3.x-to-v4.x-migration.mdx). |
+
+If the superuser forgets their password, this command prints a temporary one:
+
+```bash
+docker compose --env-file compose.env exec budget-board-server dotnet BudgetBoard.WebAPI.dll admin reset-superuser --username your-username
+```
+
 ### Server Settings
 
 These settings allow you to customize the behavior of the Budget Board server.
 
-| Option                     | Details                                                                                                                                                                                                             |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `AUTO_UPDATE_DB`           | Set to `true` to enable automatic database migrations when the server starts.                                                                                                                                       |
-| `DISABLE_AUTO_SYNC`        | Set to `true` to disable automatic syncs.                                                                                                                                                                           |
-| `SYNC_INTERVAL_HOURS`      | The number of hours between automatic syncs. If not specified, this defaults to 8 hours.                                                                                                                            |
-| `DISABLE_UPDATE_CHECK`     | Set to `true` to turn off the check for new app releases.                                                                                                                                                           |
-| `ALLOWED_OUTBOUND_TARGETS` | Hosts, IP addresses, or CIDR ranges the server may connect to, separated by commas. `*` allows any address that isn't blocked. Defaults to the SimpleFIN Bridge hosts. SimpleFIN only connects to public addresses. |
+| Option                     | Details                                                                   |
+| -------------------------- | ------------------------------------------------------------------------- |
+| `DISABLE_AUTO_SYNC`        | Set to `true` to disable automatic syncs.                                 |
+| `SYNC_INTERVAL_HOURS`      | The number of hours between automatic syncs, from 1 to 24. Defaults to 8. |
+| `DISABLE_UPDATE_CHECK`     | Set to `true` to turn off the check for new app releases.                 |
+| `ALLOWED_OUTBOUND_TARGETS` | Required. See [Outbound Connections](#outbound-connections).              |
+
+### Outbound Connections
+
+`ALLOWED_OUTBOUND_TARGETS` is a comma-separated list of hostnames, IP addresses, or CIDR ranges.
+
+- **SimpleFIN** only connects to hosts on this list, and only to public addresses. Keep the default `bridge.simplefin.org,beta-bridge.simplefin.org` unless you use a different SimpleFIN server.
+- **Notifications** can be sent to public destinations without an entry. To send them to a destination on your own network, such as a local ntfy server, add it to the list.
+- `*` allows every private notification destination. Loopback, link-local, cloud metadata, and other special-purpose addresses, including the `100.64.0.0/10` range used by Tailscale, are always blocked.
+
+For example:
+
+```bash
+ALLOWED_OUTBOUND_TARGETS=bridge.simplefin.org,beta-bridge.simplefin.org,192.168.1.20
+```
+
+Only list services you trust, since they can receive credentials or financial data.

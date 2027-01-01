@@ -27,17 +27,21 @@ Once your OIDC provider is set up, configure your Budget Board application to us
 
 When OIDC authentication is enabled, users will see an option to log in via the configured OIDC provider on the login page. Clicking this option will redirect them to the OIDC provider's login page. After successful authentication, users will be redirected back to Budget Board.
 
-### Connecting OIDC
+### New Users
 
-If you wish to add OIDC authentication to a Budget Board account, follow these steps:
+The first time someone signs in with OIDC, they choose a username and can optionally add an email address for password resets.
 
-#### New users
+### Connecting an Existing Account
 
-When a user logs in via OIDC for the first time, a new account will be created for them in Budget Board using the information provided by the OIDC provider (e.g., email address, name).
+Signing in with OIDC does not link to an existing account by email address. To connect an existing account:
 
-#### Existing users
+1. Sign in with your username and password.
+2. Go to `Settings` > `Security`.
+3. Under `OIDC Settings`, click `Connect OIDC Provider`.
 
-If a user already has an account in Budget Board with the same email address as provided by the OIDC provider, they will be linked to that existing account upon logging in via OIDC.
+:::note
+This requires local authentication. Keep `DISABLE_LOCAL_AUTH` set to `false` until existing users have connected their accounts.
+:::
 
 ### Disconnecting OIDC
 

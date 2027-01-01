@@ -10,6 +10,10 @@ Use the tag filter on the `Transactions` page to find transactions with particul
 
 When importing transactions from a CSV file, you can map a `Notes` column to the transaction's note field. See [Import via CSV](../importing-data/csv-import.mdx).
 
+## Future Transactions
+
+You can add a transaction with a future date. Account balances don't include it until that date.
+
 ## Transfer Transactions
 
 Transfers move money between your accounts without changing the net cash flow of your overall budget. You can group the inflow and outflow sides of a transfer together to make the movement of money between accounts easier to follow.
@@ -30,9 +34,21 @@ Budget Board creates two linked transactions: a negative transaction in the sour
 
 The source and destination accounts must be different, and deleted accounts cannot be selected.
 
+### Linking a Transfer
+
+To link two existing transactions, select one of them on the `Transactions` page, click `Link transfer`, and pick the other. The two must be in different accounts and their amounts must add up to zero. By default, transactions up to 3 days apart are offered, and you can widen that range.
+
+Linking moves both to the earlier date and gives them the same category:
+
+- The category of the transaction you selected.
+- If it has none, the other transaction's category.
+- If neither has one, `Transfer`.
+
+To unlink them, click `Unlink transactions`. Both keep their categories.
+
 ## Recurring Transactions
 
-Recurring rules predict future transactions, which appear on the `Budgets` page. See [Recurring Transactions](./recurring-transactions.mdx).
+Recurring rules track bills and other repeating payments. See [Recurring Transactions](./recurring-transactions.mdx).
 
 ## Transaction Categorization
 

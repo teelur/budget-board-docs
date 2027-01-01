@@ -1,0 +1,43 @@
+# Automatic Rules
+
+Automatic rules allow you to update transaction fields that match certain criteria automatically during sync.
+
+## Managing Rules
+
+To manage your automatic rules, open `Automatic Rules` from the Transactions section of the sidebar.
+
+### Creating a Rule
+
+To create a new rule, you will first need to specify the criteria for the rule. You can specify multiple criteria for a rule, and all criteria must be met for the rule to apply to a transaction.
+Next, specify the actions that will be taken when a transaction matches the criteria. Similar to the criteria, you can specify multiple actions for a rule, and all actions will be applied to the matched transaction.
+
+The `Matches regex` operator on merchant names has two limits:
+
+- Patterns can be up to 256 characters.
+- Lookarounds (such as `(?!...)`) and backreferences (such as `\1`) are not supported.
+
+Actions can set a field, add or remove [tags](./index.mdx#notes-and-tags), or delete the transaction.
+
+:::warning
+A delete action removes every matching transaction, including ones added by future syncs. Deleted transactions lose their category and tags. You can restore them from `Deleted Transactions` under `Transactions` in the sidebar.
+:::
+
+### Editing and Deleting Rules
+
+Below the form for creating a new rule, you can see a list of your existing rules. You can edit or delete rules using the buttons on the right side of each rule.
+
+### Running Rules
+
+Rules can be triggered in a couple different ways.
+
+#### Manually
+
+You can run rules manually by clicking the triangle button on your existing rules or by clicking the `Run Rule` button on the new rule form.
+
+#### Automatically
+
+Rules will automatically run during sync.
+
+:::warning
+Automatic rules apply to all transactions both new and existing. Be careful when creating rules that update existing transactions, as this can lead to unintended consequences if the criteria are not specific enough.
+:::

@@ -1,0 +1,63 @@
+# Backup and Restore
+
+The superuser can back up and restore the database from `Settings` > `Database Backups`.
+
+[![Database Backups](/img/release-template/v4.0.0/database-backups-placeholder.svg)](/img/release-template/v4.0.0/database-backups-placeholder.svg)
+
+## What Is in a Backup
+
+A backup contains the whole Budget Board database, including accounts, transactions, and user sign-in data.
+
+It does **not** contain `compose.env`, your compose files, or other server configuration. Keep a separate copy of those.
+
+:::warning
+Backups are not encrypted and can contain financial data, password hashes, and access tokens. Protect wherever you store them.
+:::
+
+## Creating Backups
+
+Click `Create backup` to make one now.
+
+To back up on a schedule, check `Enable scheduled backups` and choose daily or weekly and a run time, then click `Save`. Scheduled backups are off by default. Times use the `TZ` value in `compose.env`, or UTC if it isn't set.
+
+`Number of backups to keep` defaults to 5 and counts manual and scheduled backups together. Older backup files are deleted after a new backup succeeds.
+
+To be told when a backup or restore fails, turn on that alert in [Notifications](../features/notifications.mdx).
+
+## Restoring a Backup
+
+1. Under `Available Backups`, click `Restore` on the backup you want.
+2. Type `RESTORE` to confirm.
+
+:::warning
+Restoring replaces the entire database. Changes made since the backup are lost, and usernames and passwords go back to what they were then.
+:::
+
+Budget Board first makes a safety backup of the current database. The app is unavailable while the restore runs, and everyone is signed out afterward.
+
+If the restore fails, the safety backup is restored automatically. If that also fails, the app stays unavailable and the backup page shows `Restore recovery required`. Fix the cause, such as unavailable storage, then restore again from that page.
+
+A backup from an older version is upgraded during the restore. A backup from a newer version can't be restored.
+
+## Storage
+
+Backups are stored in the `backup-data` Docker volume. That volume is on the same machine as your database, so copy backups somewhere else as well:
+
+```bash
+docker compose --env-file compose.env cp budget-board-server:/var/lib/budget-board/backups ./backups
+```
+
+To store backups somewhere else, such as a mounted network share, add this to `compose.override.yml`:
+
+```yaml
+services:
+  budget-board-server:
+    volumes:
+      - /path/on/host:/var/lib/budget-board/backups
+```
+
+The directory must be writable by the container user, which has user ID `1654`. Network shares vary, so make a backup and restore it before relying on one.
+
+## External Databases
+
+Backups use the PostgreSQL 16 tools, so they don't work with a newer PostgreSQL server.

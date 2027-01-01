@@ -1,0 +1,127 @@
+# Import via CSV
+
+CSV files can be used to bulk-import transactions.
+
+## Before you start
+
+### Ensure accounts are created
+
+If you're importing transactions for an account that hasn't been added to Budget Board yet, create it first with the plus icon on the `Accounts` page.
+
+:::tip
+The target account name does not need to match the account name in the CSV file. You'll map the account during import.
+:::
+
+### Check your CSV format
+
+The CSV file must contain a header row. It must include a column specifying the account name for each transaction, and one or more of the following fields:
+
+- Date
+- Description
+- Category
+- Amount
+
+:::note
+The Category field must match an existing category in Budget Board. If it doesn't, the transaction will be imported without a category.
+:::
+
+Example CSV file:
+
+```mdx-code-block
+import ExampleCsv from "@site/src/components/ExampleCsv";
+
+<ExampleCsv />
+```
+
+## Load the CSV file
+
+Navigate to the `Transactions` page and click `Import`.
+
+Click the file input field to select your CSV file, then click `Load CSV` to load it.
+
+:::note
+Budget Board will try to automatically detect the delimiter used in your CSV file (comma, semicolon, tab, etc.). If it fails, you can manually select the correct delimiter by selecting `Specify Delimiter` and entering your delimiter in the field.
+:::
+
+## Configure Transactions
+
+You will use the next screen to configure how the CSV data is imported. The `Next` button will be disabled until all required fields are mapped and there are no warnings.
+
+### Map the fields
+
+In the `Column Fields` section, map CSV columns to transaction fields in Budget Board. Columns that match required fields will be mapped automatically.
+
+After mapping, a preview of the transactions to be imported appears in the `Transactions` section above. Some fields are required, so ensure there are no warnings above the preview table before proceeding.
+
+#### Notes
+
+To import transaction notes, map the CSV column containing the notes to `Notes` under `Additional Fields`. This mapping is optional. The preview includes the mapped notes so you can check them before importing.
+
+### Adjust options
+
+The `Column Options` section contains additional import settings.
+
+#### Date format
+
+Specify the date format used in your CSV file.
+
+You can use one of the predefined formats from the dropdown, or enter a custom format using the tokens listed below:
+
+| Input  | Example          | Description                       |
+| ------ | ---------------- | --------------------------------- |
+| `YY`   | 01               | Two-digit year                    |
+| `YYYY` | 2001             | Four-digit year                   |
+| `M`    | 1-12             | Month, beginning at 1             |
+| `MM`   | 01-12            | Month, 2-digits                   |
+| `MMM`  | Jan-Dec          | The abbreviated month name        |
+| `MMMM` | January-December | The full month name               |
+| `D`    | 1-31             | Day of month                      |
+| `DD`   | 01-31            | Day of month, 2-digits            |
+| `H`    | 0-23             | Hours                             |
+| `HH`   | 00-23            | Hours, 2-digits                   |
+| `h`    | 1-12             | Hours, 12-hour clock              |
+| `hh`   | 01-12            | Hours, 12-hour clock, 2-digits    |
+| `m`    | 0-59             | Minutes                           |
+| `mm`   | 00-59            | Minutes, 2-digits                 |
+| `s`    | 0-59             | Seconds                           |
+| `ss`   | 00-59            | Seconds, 2-digits                 |
+| `S`    | 0-9              | Hundreds of milliseconds, 1-digit |
+| `SS`   | 00-99            | Tens of milliseconds, 2-digits    |
+| `SSS`  | 000-999          | Milliseconds, 3-digits            |
+| `Z`    | -05:00           | Offset from UTC                   |
+| `ZZ`   | -0500            | Compact offset from UTC, 2-digits |
+| `A`    | AM PM            | Post or ante meridiem, upper-case |
+| `a`    | am pm            | Post or ante meridiem, lower-case |
+| `Do`   | 1st... 31st      | Day of Month with ordinal         |
+| `X`    | 1410715640.579   | Unix timestamp                    |
+| `x`    | 1410715640579    | Unix ms timestamp                 |
+
+The following values are supported as separators: `-_:.,()/`
+
+#### Invert amount
+
+If amounts in your CSV are inverted (for example, expenses are positive and income is negative), enable this option to correct them during import.
+
+#### Split income/expenses into separate columns
+
+If your CSV has separate columns for income and expenses, enable this option and map the appropriate columns. Budget Board will categorize transactions as income or expenses based on those columns' values.
+
+#### Include income/expenses column
+
+If your CSV contains a column indicating whether a transaction is income or expense, enable this option and map that column. Specify which values denote expenses; all other values will be treated as income.
+
+## Map accounts
+
+In the `Account Mapping` section, map account names from your CSV to accounts in Budget Board.
+
+## Review duplicate transactions
+
+After you map the CSV accounts, Budget Board checks the transactions against existing transactions in their target accounts. Review the transactions flagged as duplicates before importing them.
+
+The review step explains why each transaction was considered a duplicate. Performing this check after account mapping prevents transactions in separate accounts from being incorrectly flagged as duplicates.
+
+## Import the transactions
+
+Once the previous steps are complete, the `Import` button will be enabled and will show the number of transactions to be imported. Click it to start the import process.
+
+The import runs as a background process on the server. A progress indicator in the web client shows the import status while you continue working in Budget Board. This allows large imports to finish without keeping the original request open until all transactions have been processed.

@@ -47,6 +47,10 @@ Budgets are color-coded based on progress. The colors differ for income and expe
 - **Yellow**: You are approaching the expense target. The threshold for this color is configurable in settings (see below).
 - **Red**: You have exceeded the expense target.
 
+### Subcategory Breakdown
+
+Transactions assigned directly to a parent category are shown in a `No Subcategory` row under it. Click the row to see them. This row can't be budgeted on its own.
+
 ### Unbudgeted Categories
 
 Spending in a category without a budget appears in the `Unbudgeted` section at the bottom of the budgets list. If it is a child category and its parent has a budget, it appears under the parent instead.
@@ -89,11 +93,9 @@ The import process:
 
 The import is applied to the month you select. If more than one template category maps to the same account category, change the mappings before importing.
 
-## Predicted Spending
+## Projected Spending
 
-Recurring transaction predictions appear on the `Budgets` page as an estimate of spending for the month ahead. This helps you account for expected recurring expenses when reviewing your monthly budgets.
-
-Predicted spending is based on the recurring transaction rules and marked transactions you have configured. It is an estimate of future activity and does not replace the actual transactions used to track budget progress.
+[Recurring transactions](./transactions/recurring-transactions.mdx) appear on the `Budgets` page as projected spending. Payments that are due or late count toward the current month until they are paid or skipped. Projections don't change your actual budget progress.
 
 ## Budget Settings
 

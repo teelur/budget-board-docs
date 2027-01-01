@@ -1,0 +1,25 @@
+# Users
+
+One account on each Budget Board install is the superuser. The superuser manages other accounts and [database backups](./backups.mdx). The first account created is the superuser. If you're upgrading, see the [v3.x to v4.x migration guide](../deploy/upgrading/v3.x-to-v4.x-migration.mdx).
+
+## Managing Users
+
+Go to `Settings` > `User Management`.
+
+[![User Management](/img/release-template/v4.0.0/user-management-placeholder.svg)](/img/release-template/v4.0.0/user-management-placeholder.svg)
+
+- **Create User**: enter a username. If an [email sender](../deploy/configuration/email-sender.mdx) is configured, you can also add an email address. You'll get a temporary password to give to the user, who must change it when they sign in.
+- **Change Username**: available for your own account and for users who aren't the superuser.
+- **Reset Password**: replaces the user's password with a temporary one.
+- **Disable Account**: the user loses access immediately. Their data is kept, and you can enable the account again.
+- **Transfer superuser role**: makes another enabled user the superuser. You lose superuser access.
+
+Creating users here works even when `DISABLE_NEW_USERS` is `true`.
+
+## Admin History
+
+`Settings` > `Admin History` lists account management actions, including failed attempts. You can filter by user, action, and result.
+
+## Forgotten Superuser Password
+
+Use the [reset command](../deploy/configuration/index.mdx#superuser) on the server.

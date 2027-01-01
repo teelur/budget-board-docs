@@ -1,27 +1,56 @@
 # Recurring Transactions
 
-Recurring transactions are transactions that repeat on a regular schedule, such as rent, utilities, subscriptions, or loan payments.
+Recurring transactions repeat on a schedule, such as rent, utilities, subscriptions, or loan payments. Manage them on the `Recurring Transactions` page, under `Transactions` in the sidebar.
 
-## Managing Recurring Transactions
+[![Recurring: This month](/img/release-template/v4.0.0/recurring-this-month-placeholder.svg)](/img/release-template/v4.0.0/recurring-this-month-placeholder.svg)
 
-Open the recurring transactions sub-page from the `Transactions` section of the sidebar to create and manage recurring transaction rules.
+## The Recurring Page
 
-### Creating a Rule
+- **This month**: payments grouped by status, with money-in and money-out totals.
+- **Calendar**: payments on their due dates for any month.
+- **All rules**: every rule. Open a rule to see its amount history, linked transactions, and possible matches.
 
-A recurring transaction rule describes how Budget Board identifies a recurring transaction. Configure the rule using the transaction's:
+Transfers and payments hidden from budgets are listed separately and left out of the totals. Skipped and missed payments aren't counted either, except a missed payment with a matching transaction that you haven't linked yet.
 
-- **Account**
-- **Merchant Name**
-- **Category**
-- **Cadence**
-- **Amount**
+[![Recurring: Calendar](/img/release-template/v4.0.0/recurring-calendar-placeholder.svg)](/img/release-template/v4.0.0/recurring-calendar-placeholder.svg)
 
-### Marking Transactions as Recurring
+## Creating a Rule
 
-You can mark transactions as recurring from the transactions page. Budget Board uses marked transactions to predict and identify future occurrences.
+Click `Add Recurring Rule` and enter the merchant, account, amount, how often it repeats, and the next date. Choose `Custom` for a schedule that isn't listed. The form previews the next dates and which past transactions will be linked.
 
-## Predicted Transactions
+You can also select one or more transactions on the `Transactions` page and mark them as recurring. Selecting several past payments gives the best suggestions.
 
-Budget Board uses recurring transaction data to predict future occurrences. These predictions appear on the [Budgets](../budgets.mdx) page as an estimate of spending for the month ahead.
+### Amount
 
-Predictions help you account for expected recurring spending when reviewing a budget. They are estimates based on recurring transaction data, while your actual budget progress continues to reflect transactions recorded in your accounts.
+- **Same each time**: uses the amount you enter. If the last payment was different, you can update the rule's amount.
+- **Varies**: estimates the amount from past payments and shows a likely range. The amount you enter is used until two payments are linked. With a year of history, the estimate follows the season.
+
+### More Options
+
+- **Start date**: how far back to look for past payments.
+- **Grace period (days)**: how long after the due date an unpaid payment becomes late, up to 60 days. Leave it blank to base it on how often the payment repeats, such as 7 days for monthly payments.
+
+## Payment Status
+
+| Status  | Meaning                                                    |
+| ------- | ---------------------------------------------------------- |
+| Next    | Not due yet.                                               |
+| Due     | The due date has arrived and no payment is linked.         |
+| Late    | The grace period has passed.                               |
+| Missed  | The next payment is due and this one was never paid.       |
+| Paid    | A transaction is linked.                                   |
+| Skipped | You skipped this payment. Click `Undo` to expect it again. |
+
+## Matching Transactions
+
+Budget Board links transactions to rules automatically, even if the payment is a few days late or the amount varies. Creating a rule also links clear past matches from its start date.
+
+Less certain matches are listed under `Needs your review` in the rule's details. Accept them or mark them `Not a match`. A rule without a merchant only suggests extra matches.
+
+If you unlink a transaction, Budget Board remembers and doesn't link it again.
+
+## Budgets and Trends
+
+Upcoming payments appear as projected spending on the [Budgets](../budgets.mdx) page. Unpaid due and late payments also count toward the current month until they are paid, skipped, or replaced by the next one.
+
+You can be reminded before a payment is due. See [Notifications](../notifications.mdx).

@@ -1,0 +1,79 @@
+---
+title: "Release v4.0.0"
+---
+
+:::warning[Before upgrading]
+v4 needs a new `compose.yml` and changes to `compose.env`. Back up your database and follow the [v3.x to v4.x migration guide](/docs/deploy/upgrading/v3.x-to-v4.x-migration).
+
+- If you have more than one account, you need to choose a superuser.
+- `ALLOWED_OUTBOUND_TARGETS` is now required.
+- Signing in with OIDC no longer links to an existing account by email address. Accounts that have already signed in with OIDC stay linked.
+  :::
+
+## New Features
+
+### Superuser and User Management
+
+One account now manages the others. The superuser can create users, change usernames, reset passwords, disable accounts, transfer the role, and review a history of these actions.
+
+[![User Management](/img/release-template/v4.0.0/user-management-placeholder.svg)](/img/release-template/v4.0.0/user-management-placeholder.svg)
+
+See [Users](/docs/administration/users) for details.
+
+### Database Backup and Restore
+
+The superuser can back up and restore the database from `Settings`, either on demand or on a daily or weekly schedule.
+
+[![Database Backups](/img/release-template/v4.0.0/database-backups-placeholder.svg)](/img/release-template/v4.0.0/database-backups-placeholder.svg)
+
+See [Backup and Restore](/docs/administration/backups) for details.
+
+### Notifications
+
+A new inbox in the header shows alerts for things like large transactions, budget warnings, upcoming bills, reached goals, and failed syncs. Alerts can also be sent to Discord, ntfy, or a webhook.
+
+[![Notification inbox](/img/release-template/v4.0.0/notification-inbox-placeholder.svg)](/img/release-template/v4.0.0/notification-inbox-placeholder.svg)
+
+See [Notifications](/docs/features/notifications) for details.
+
+### Recurring Transactions
+
+Recurring transactions have been rebuilt.
+
+- A new page with this month's payments, a calendar, and all your rules.
+- A status for each payment: due, late, paid, skipped, or missed.
+- Estimates with a likely range for bills that vary.
+- Better automatic matching, with uncertain matches for you to review.
+- Grace periods and a simpler rule form.
+
+[![Recurring: This month](/img/release-template/v4.0.0/recurring-this-month-placeholder.svg)](/img/release-template/v4.0.0/recurring-this-month-placeholder.svg)
+
+Unpaid due and late payments now count toward the current month, so budget projections can be higher after upgrading.
+
+See [Recurring Transactions](/docs/features/transactions/recurring-transactions) for details.
+
+### Goal Forecasts
+
+Each goal now has its own page. Savings goals show when you'll reach the target, and debt goals show your debt-free date and total interest, with snowball and avalanche strategies. You can try a different monthly amount before saving it.
+
+[![Goal forecast](/img/release-template/v4.0.0/goal-forecast-placeholder.svg)](/img/release-template/v4.0.0/goal-forecast-placeholder.svg)
+
+Goal estimates now always include interest, so the `Include interest` option has been removed.
+
+See [Goals](/docs/features/goals) for details.
+
+### Usernames
+
+New local accounts sign in with a username, and email is optional. Existing accounts keep signing in the way they did before.
+
+## Improvements and Fixes
+
+- The transaction trends chart can include projected recurring transactions.
+- Hovering over a trends chart shows the difference from the previous month.
+- Budgets show transactions assigned directly to a parent category in a `No Subcategory` row.
+- Linking a transfer now gives both transactions the same category and date. See [Transactions](/docs/features/transactions#linking-a-transfer).
+- Budget Board has a new logo.
+- Database migrations now run automatically, and `AUTO_UPDATE_DB` has been removed.
+- Fixed editing a goal's monthly contribution.
+- Fixed the sidebar briefly appearing on mobile Safari when a page loads.
+- Health checks no longer fill the server log.

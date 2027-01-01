@@ -1,0 +1,153 @@
+# v3.x to v4.x Migration
+
+Upgrading from v3 to v4 requires a new `compose.yml` and a few changes to `compose.env`. The database is migrated automatically when the v4 server starts.
+
+## What Changed
+
+- **Superuser**: one account now manages other users and database backups. If you have more than one account, you choose which one during the upgrade.
+- **Usernames**: local accounts sign in with a username, and email is optional. Existing accounts keep signing in the way they did before.
+- **Outbound connections**: `ALLOWED_OUTBOUND_TARGETS` is now required.
+- **Database migrations**: `AUTO_UPDATE_DB` has been removed. Migrations always run.
+- **OIDC**: signing in with OIDC no longer links to an existing account by email address. Accounts that have already signed in with OIDC stay linked. For others, see [Connecting an Existing Account](../configuration/oidc-authentication.mdx#connecting-an-existing-account).
+- **Backups**: `compose.yml` adds a `backup-data` volume for database backups.
+- **Recurring transactions**: unpaid due and late payments now count toward the current month, so projections can be higher than before.
+
+## Upgrade Steps
+
+Run these commands from the directory that holds your compose files.
+
+### 1. Back Up
+
+Back up the database while v3 is still running. If you use an external database or changed `POSTGRES_USER` or `POSTGRES_DATABASE`, adjust the command to match.
+
+```bash
+docker compose --env-file compose.env exec budget-board-db pg_dump -U postgres -d budgetboard -Fc -f /tmp/budgetboard-v3.dump
+```
+
+```bash
+docker compose --env-file compose.env cp budget-board-db:/tmp/budgetboard-v3.dump .
+```
+
+Also keep a copy of your current `compose.yml` and `compose.env`.
+
+### 2. Replace `compose.yml`
+
+On macOS or Linux:
+
+```bash
+curl -O https://raw.githubusercontent.com/teelur/budget-board/refs/heads/main/compose.yml
+```
+
+On Windows (PowerShell):
+
+```powershell
+Invoke-WebRequest -OutFile compose.yml https://raw.githubusercontent.com/teelur/budget-board/refs/heads/main/compose.yml
+```
+
+If you edited your old `compose.yml`, apply those edits to the new file.
+
+### 3. Update `compose.env`
+
+Keep your existing file and make these changes.
+
+Remove `AUTO_UPDATE_DB`.
+
+Make sure `ALLOWED_OUTBOUND_TARGETS` is set. Docker Compose will not start without it.
+
+```bash
+ALLOWED_OUTBOUND_TARGETS=bridge.simplefin.org,beta-bridge.simplefin.org
+```
+
+If you use a SimpleFIN server other than the SimpleFIN Bridge, add its hostname to the list.
+
+If you have **more than one account**, set the username of the account that should become the superuser. For accounts created in v3, this is usually the email address.
+
+```bash
+SUPERUSER_BOOTSTRAP_USERNAME=you@example.com
+```
+
+With a single account, that account becomes the superuser and you can skip this.
+
+### 4. Start v4
+
+```bash
+docker compose --env-file compose.env up -d
+```
+
+Sign in and check your data. Then remove `SUPERUSER_BOOTSTRAP_USERNAME` from `compose.env`.
+
+## Troubleshooting
+
+If Docker reports that the server container is unhealthy, check its logs:
+
+```bash
+docker compose --env-file compose.env logs budget-board-server
+```
+
+### Multiple Users Without a Superuser
+
+The log says `Multiple existing users were found without a superuser`. Set `SUPERUSER_BOOTSTRAP_USERNAME` to the username of an existing account, then run step 4 again.
+
+### Duplicate Email Addresses
+
+The log says `Cannot enforce unique user email addresses`. Two accounts share an email address, and v4 does not allow that. To change one, open a database shell:
+
+```bash
+docker compose --env-file compose.env exec budget-board-db psql -U postgres -d budgetboard
+```
+
+List the accounts:
+
+```sql
+SELECT "UserName", "Email" FROM "User" ORDER BY "NormalizedEmail";
+```
+
+Give one of the accounts a different address. `NormalizedEmail` is the same address in capital letters.
+
+```sql
+UPDATE "User"
+SET "Email" = 'new@example.com', "NormalizedEmail" = 'NEW@EXAMPLE.COM'
+WHERE "UserName" = 'their-username';
+```
+
+Type `\q` to exit, then run step 4 again.
+
+## Going Back to v3
+
+A database that has been upgraded to v4 should not be used with v3. Restore the backup from step 1.
+
+:::warning
+This deletes the current database, including anything added after the upgrade.
+:::
+
+1. Stop the app.
+
+   ```bash
+   docker compose --env-file compose.env stop budget-board-client budget-board-server
+   ```
+
+2. Put your v3 `compose.yml` and `compose.env` back.
+
+3. Replace the database with the backup.
+
+   ```bash
+   docker compose --env-file compose.env cp budgetboard-v3.dump budget-board-db:/tmp/
+   ```
+
+   ```bash
+   docker compose --env-file compose.env exec budget-board-db dropdb -U postgres budgetboard
+   ```
+
+   ```bash
+   docker compose --env-file compose.env exec budget-board-db createdb -U postgres budgetboard
+   ```
+
+   ```bash
+   docker compose --env-file compose.env exec budget-board-db pg_restore -U postgres -d budgetboard /tmp/budgetboard-v3.dump
+   ```
+
+4. Start v3.
+
+   ```bash
+   docker compose --env-file compose.env up -d
+   ```

@@ -24,6 +24,12 @@ yarn build
 
 This command generates static content into the `build` directory and can be served using any static contents hosting service.
 
+## Versions
+
+`docs/` is the documentation for the latest major version. Older major versions are in `versioned_docs/`, and visitors switch between them with the version dropdown. A fix that applies to both needs to be made in both places.
+
+When a new major version is on the way, save the current docs first with `yarn docusaurus docs:version <N>.x`.
+
 ## Deployment
 
 Merging to `main` builds the site and deploys it to GitHub Pages with GitHub Actions. See [deploy.yml](.github/workflows/deploy.yml).

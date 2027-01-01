@@ -29,34 +29,41 @@ A goal can be configured with either a specific target date or a monthly contrib
 
 ## Tracking Progress
 
-Goals show progress as a percentage of the target amount. You can view progress over time and see how close you are to reaching the goal.
+Goals show progress as a percentage of the target amount. Estimates include interest, using the rates set on the `Accounts` page.
 
-### Include Interest
+## Goal Page
 
-By default, goals do not account for interest earned on accounts associated with the goal. To include interest in goal calculations, enable the `Include interest` option (button in the top-right). This uses the interest rates specified on the `Accounts` page to project future balances and adjust the target date or monthly contribution accordingly.
+Click a goal to open its page, which shows the forecast, balance history, and accounts.
 
-## Editing Goals
+To edit or delete the goal, click the pencil icon on the goal page.
 
-To edit a goal, click the edit button (pencil icon) next to the goal name and make changes in the form that appears.
+## Forecasts
 
-:::note
-You can only edit the target type that was set during goal creation (either target date or monthly contribution). The other value is always calculated.
-:::
+A savings goal's forecast shows when you'll reach the target, the interest earned, and the projected balance. A debt goal's forecast shows your debt-free date, total interest, and balance over time.
 
-## Goal Details
+You can try a different monthly amount to see how it changes the result, then save it if you like it. Saving it on a goal with a target date replaces the date with the monthly amount.
 
-Click a goal to open a side panel with more information.
+[![Goal forecast](/img/release-template/v4.0.0/goal-forecast-placeholder.svg)](/img/release-template/v4.0.0/goal-forecast-placeholder.svg)
 
-### Accounts
+### Payoff Strategy
 
-View details about the accounts associated with the goal, including current balance and last balance date.
+For goals with more than one debt, choose how to pay them off:
 
-### Goal Trends
+- **Snowball**: smallest balance first.
+- **Avalanche**: highest interest rate first.
+- **None**: treats the debts as one balance at their average interest rate.
 
-View a chart of your goal progress over time, broken down by account. The chart can be set to 3-, 6-, or 12-month views.
+### What Forecasts Assume
+
+- Interest rates stay the same.
+- Savings: nothing is withdrawn.
+- Debts: there are no new charges. Debts you aren't targeting keep getting the average paid over the last three complete months.
+- Your usual monthly amount comes from transactions in the last three complete months.
+
+Minimum payments aren't tracked, so check low amounts against your lenders' requirements.
 
 ## Completing Goals
 
-When you reach your goal, mark it complete by clicking the `Mark as Complete` button in the top-right of the goal details panel. Goals are also marked complete automatically during sync if the balances of the associated accounts reach the target amount.
+When you reach your goal, mark it complete by clicking the pencil icon on the goal page, then `Mark as Complete`. Goals are also marked complete automatically during sync if the balances of the associated accounts reach the target amount.
 
 Completed goals appear in the `Completed` section at the bottom of the `Goals` page.

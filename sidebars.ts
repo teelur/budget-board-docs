@@ -36,7 +36,10 @@ const sidebars: SidebarsConfig = {
         {
           type: "category",
           label: "Upgrading",
-          items: ["deploy/upgrading/v2.x-to-v3.x-migration"],
+          items: [
+            "deploy/upgrading/v3.x-to-v4.x-migration",
+            "deploy/upgrading/v2.x-to-v3.x-migration",
+          ],
         },
         "deploy/versions",
       ],
@@ -85,7 +88,13 @@ const sidebars: SidebarsConfig = {
         "features/budgets",
         "features/goals",
         "features/trends",
+        "features/notifications",
       ],
+    },
+    {
+      type: "category",
+      label: "Administration",
+      items: ["administration/users", "administration/backups"],
     },
     {
       type: "category",

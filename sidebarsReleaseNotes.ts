@@ -4,6 +4,11 @@ const sidebars: SidebarsConfig = {
   releaseNotes: [
     {
       type: "category",
+      label: "v4.0",
+      items: ["release-v4.0.0"],
+    },
+    {
+      type: "category",
       label: "v3.9",
       items: [
         "release-v3.9.6",

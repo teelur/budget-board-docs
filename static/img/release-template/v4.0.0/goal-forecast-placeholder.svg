@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480">
+  <rect x="4" y="4" width="1192" height="472" rx="16" fill="#eceff1" stroke="#90a4ae" stroke-width="4" stroke-dasharray="16 12"/>
+  <g font-family="sans-serif" text-anchor="middle" fill="#455a64">
+    <text x="600" y="225" font-size="44" font-weight="bold">Screenshot coming soon</text>
+    <text x="600" y="290" font-size="32">Goal forecast</text>
+  </g>
+</svg>

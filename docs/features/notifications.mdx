@@ -1,0 +1,67 @@
+# Notifications
+
+Budget Board can show alerts in the app and send them to Discord, ntfy, or a webhook. Choose your alerts in `Settings` > `Notifications`. Each user has their own settings.
+
+## Alerts
+
+| Alert                               | Notes                                                                             |
+| ----------------------------------- | --------------------------------------------------------------------------------- |
+| New transactions added              |                                                                                   |
+| Transactions needing categorization |                                                                                   |
+| Large transactions added            | Set a minimum amount to turn this on.                                             |
+| Recurring transaction reminder      | Sent 3 days ahead by default.                                                     |
+| Budget warning threshold reached    | The threshold is set in the budget settings and defaults to 80%.                  |
+| Goal reached                        |                                                                                   |
+| Sync failure                        |                                                                                   |
+| Import failure                      |                                                                                   |
+| Database backup or restore failure  | Superuser only.                                                                   |
+| Application update available        | Superuser only. Checked after each sync, unless `DISABLE_UPDATE_CHECK` is `true`. |
+
+The large transaction amount and reminder lead time apply to both in-app and external alerts.
+
+## In-App Notifications
+
+Click the bell in the header to see your notifications. Click a notification to mark it read, or use `Mark all read`. You can delete notifications one at a time or all at once.
+
+[![Notification inbox](/img/release-template/v4.0.0/notification-inbox-placeholder.svg)](/img/release-template/v4.0.0/notification-inbox-placeholder.svg)
+
+All alerts are on by default. Notifications are removed after 90 days, and only the newest 500 are kept for each user.
+
+## External Destinations
+
+Click `Add destination`, choose a provider, and select at least one alert. You can add up to 10 destinations. To change a destination's provider, delete it and create a new one.
+
+[![Notification destinations](/img/release-template/v4.0.0/notification-destinations-placeholder.svg)](/img/release-template/v4.0.0/notification-destinations-placeholder.svg)
+
+| Provider        | What you need                                  |
+| --------------- | ---------------------------------------------- |
+| Discord         | An incoming webhook URL.                       |
+| ntfy            | A server URL, a topic, and optionally a token. |
+| Generic webhook | A URL.                                         |
+
+Use `Send test` to check a destination. Uncheck `Enabled` to stop alerts without deleting it.
+
+`Include financial details` adds transaction details and sync error messages to the alerts sent to that destination. It is off unless you turn it on.
+
+When editing a destination, leave a URL or token blank to keep the saved value.
+
+To send to a server on your own network, add it to [`ALLOWED_OUTBOUND_TARGETS`](../deploy/configuration/index.mdx#outbound-connections).
+
+:::note
+Each alert is sent once. If a destination is down or slow, the alert is not retried. Destination URLs and tokens are stored unencrypted in the database.
+:::
+
+### Webhook Templates
+
+Under `Advanced`, you can set request headers, the content type, and a body template. The template supports these placeholders:
+
+| Placeholder               | Value                                                                 |
+| ------------------------- | --------------------------------------------------------------------- |
+| `{{message}}`             | The alert message.                                                    |
+| `{{event_type}}`          | The type of alert.                                                    |
+| `{{financial_details}}`   | Financial details, if included.                                       |
+| `{{transaction_details}}` | A JSON array for JSON webhooks, or a readable list for text webhooks. |
+
+## Reverse Proxies
+
+If you run your own reverse proxy in front of Budget Board, turn off response buffering and allow idle connections of at least 75 seconds. Otherwise new notifications may not appear until the page refreshes them.

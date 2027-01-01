@@ -1,11 +1,13 @@
 # Email Sender
 
-The `compose.env` file contains settings to configure an email sender for password resets and account verification. This is optional but highly recommended for deployments that don't use OIDC.
+The `compose.env` file contains settings to configure an email sender for password resets and email confirmation. This is optional. Users need a confirmed email address on their account to reset their own password.
 
 You will need an SMTP server to send email. You can use a self-hosted service, a paid cloud service, or a provider such as Gmail for small deployments.
 
 If you plan to use Gmail, consult Google's documentation for enabling SMTP access and generating app-specific credentials where required.
 
-:::warning
-If you don't configure an SMTP server, users have no convenient way to recover a lost password. You would need to edit the database directly to set a new hashed password.
-:::
+The server checks the SMTP certificate's trust and hostname, but not whether it has been revoked.
+
+## Without an Email Sender
+
+Users can't reset their own passwords. The superuser can reset them from `Settings` > `User Management`, which creates a temporary password. To reset the superuser's password, see [Superuser](../configuration#superuser).

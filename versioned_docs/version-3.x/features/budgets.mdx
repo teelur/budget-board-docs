@@ -1,0 +1,137 @@
+# Budgets
+
+Budgets allow you to track your monthly spending trends against your income, and set targets for each.
+
+## Creating Budgets
+
+To create a new budget, click the plus icon in the top-right of the `Budgets` page. Fill out the form with the budget details:
+
+- **Category**: Select the transaction category to budget.
+  - You can create budgets for both parent and child categories.
+  - Child-category budgets are tracked separately and roll up into the parent category's total.
+- **Amount**: Specify the target amount for the budget.
+
+## Tracking Progress
+
+### Budget Types
+
+Budgets are of two types:
+
+- **Income**: Tracks income for the month. The goal is to meet or exceed the amount.
+  - Budgets attached to income categories are treated as income budgets.
+- **Expense**: Tracks expenses in the selected category. The goal is to stay under the specified amount.
+  - Budgets attached to non-income categories are treated as expense budgets.
+
+### Budget Rollovers
+
+You can carry a budget's remaining balance from one month to the next. On a budget card, open its rollover settings using the rollover icon. Enable **Roll over unspent**, choose the starting month under **Roll over money since**, and save.
+
+The amount left unspent is added to the following month's budget, while overspending is subtracted from it. The balance accumulates from the month you choose.
+
+The starting month can be the budget's current month or an earlier month. A future month cannot be selected.
+
+You can enable rollovers for a parent category or its subcategories, but not both at the same time. A parent category's spending already includes its subcategories; rolling over the parent lets money left over in one subcategory cover overspending in another.
+
+### Budget Colors
+
+Budgets are color-coded based on progress. The colors differ for income and expense budgets.
+
+#### Income Budgets
+
+- **Green**: You have met or exceeded the income target.
+- **Blue**: You have not yet met the income target.
+
+#### Expense Budgets
+
+- **Green**: You are well below the expense target.
+- **Yellow**: You are approaching the expense target. The threshold for this color is configurable in settings (see below).
+- **Red**: You have exceeded the expense target.
+
+### Unbudgeted Categories
+
+Spending in a category without a budget appears in the `Unbudgeted` section at the bottom of the budgets list. If it is a child category and its parent has a budget, it appears under the parent instead.
+
+:::tip
+Click the plus icon next to an unbudgeted category to create a budget for it, prefilled with the current spending.
+:::
+
+## Importing and Exporting Budgets
+
+You can export one month's budget as a JSON file and import it into another month.
+
+### Exporting a Budget
+
+Open the `Budgets` page and select a month. Open `Import / Export` in the toolbar, then select `Export This Budget`.
+
+The downloaded file includes:
+
+- The budget's parent and child categories
+- Budget limits
+- Rollover settings
+- Category types
+- Category icons
+
+### Importing a Budget
+
+Open the `Budgets` page and select `Import / Export` in the toolbar, then select `Import A Budget`.
+
+The import process:
+
+1. Select a `.json` budget file. Files larger than 5 MB are not accepted.
+2. Review validation warnings and errors.
+3. Preview the categories, target month, income, expenses, and net budget.
+4. Choose whether to overwrite existing budget limits and rollover settings for matching categories.
+5. Resolve any categories that do not exist in your account:
+   - `Create` the category
+   - `Map` it to an existing category
+   - `Skip` it
+6. Import the budget.
+
+The import is applied to the month you select. If more than one template category maps to the same account category, change the mappings before importing.
+
+## Predicted Spending
+
+Recurring transaction predictions appear on the `Budgets` page as an estimate of spending for the month ahead. This helps you account for expected recurring expenses when reviewing your monthly budgets.
+
+Predicted spending is based on the recurring transaction rules and marked transactions you have configured. It is an estimate of future activity and does not replace the actual transactions used to track budget progress.
+
+## Budget Settings
+
+Configure budget settings by clicking the gear icon in the top-right of the `Budgets` page.
+
+### Warning Threshold
+
+This setting controls when an expense budget changes from green to yellow. For example, if the threshold is 80%, an expense budget turns yellow when you reach 80% of the budgeted amount.
+
+## Budget Summary
+
+At the top of the right column on the `Budgets` page, you'll see a summary for the month:
+
+- **Total Income**: Combined progress of income budgets for the month.
+- **Total Expenses**: Combined progress of expense budgets for the month.
+- **Unbudgeted**: Net unbudgeted amount (unbudgeted income minus unbudgeted expenses).
+- **Net Cash Flow**: Calculated as Total Income - Total Expenses + Unbudgeted.
+
+## Aggregating Budgets
+
+By default the Budgets page shows the current month. You can view a different month or aggregate multiple months.
+
+Change the selected month using the toolbar at the top of the `Budgets` page.
+
+To select multiple months, click the `Select Multiple` button in the toolbar, then click the months to include. Click the button again to return to single-month view.
+
+:::note
+When aggregating multiple months you cannot add/edit budgets or view budget details.
+:::
+
+## Budget Details
+
+Click a budget to open a side panel with more information.
+
+### Expense Trends
+
+Shows a bar chart of expenses in the selected category over the past six months and an average for that period.
+
+### Recent Transactions
+
+Lists recent transactions in the category. You can edit transactions from this panel just as on the `Transactions` page.

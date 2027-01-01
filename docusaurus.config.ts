@@ -45,6 +45,12 @@ const config: Config = {
       {
         docs: {
           sidebarPath: "./sidebars.ts",
+          // docs/ holds the latest version; older major versions are in versioned_docs/.
+          lastVersion: "current",
+          versions: {
+            current: { label: "v4.x" },
+            "3.x": { label: "v3.x" },
+          },
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           editUrl: "https://github.com/teelur/budget-board-docs/edit/main/",
@@ -107,6 +113,10 @@ const config: Config = {
           docsPluginId: "release-notes",
           position: "left",
           label: "Release Notes",
+        },
+        {
+          type: "docsVersionDropdown",
+          position: "right",
         },
         {
           href: "https://demo.budgetboard.net",

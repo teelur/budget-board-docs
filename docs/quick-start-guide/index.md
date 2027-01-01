@@ -12,15 +12,15 @@ Once you have deployed the app, you can create a user account to log in. Dependi
 
 ### Local Login
 
-When you first connect to Budget Board, create a user account by clicking `Register Here` at the bottom of the login box and filling out the form.
+When you first connect to Budget Board, create a user account by clicking `Register here` at the bottom of the login box and choosing a username and password. Email is optional and used only to reset your password. The first account becomes the [superuser](../deploy/configuration/index.mdx#superuser).
 
 :::tip
-If you've configured an email sender in your compose file, check your email for a confirmation link before logging in.
+If you added an email address and an email sender is configured, confirm the address using the link sent to you. You need a confirmed address to reset your password.
 :::
 
 ### OIDC Login
 
-If you've set up OpenID Connect (OIDC) authentication, log in using the `Login with OIDC` button. This redirects you to your identity provider for authentication. After successful authentication, you'll be redirected back to Budget Board and a user account will be created automatically.
+If you've set up OpenID Connect (OIDC) authentication, log in using the `Login with OIDC` button. This redirects you to your identity provider for authentication. After successful authentication, you'll be redirected back to Budget Board. The first time, you'll choose a username.
 
 ## Add Accounts
 
