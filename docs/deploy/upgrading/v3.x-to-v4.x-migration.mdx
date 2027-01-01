@@ -68,6 +68,8 @@ SUPERUSER_BOOTSTRAP_USERNAME=you@example.com
 
 With a single account, that account becomes the superuser and you can skip this.
 
+If you use an external database, set `idle_in_transaction_session_timeout` to `10min` on that server. See [Database Configuration](../configuration#database-configuration).
+
 ### 4. Start v4
 
 ```bash

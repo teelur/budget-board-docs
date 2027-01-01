@@ -11,6 +11,7 @@ const sidebars: SidebarsConfig = {
       type: "category",
       label: "v3.9",
       items: [
+        "release-v3.9.7",
         "release-v3.9.6",
         "release-v3.9.5",
         "release-v3.9.4",

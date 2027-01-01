@@ -16,7 +16,7 @@ To create a new goal, click the plus icon in the top-right of the `Goals` page. 
 ### Goal Details
 
 - **Name**: A name for the goal.
-- **Accounts**: One or more accounts. Their balances are used to track progress.
+- **Accounts**: One or more accounts. Their balances are used to track progress. Goals with a [budget category](#goals-with-a-budget-category) work differently.
 
 `Grow my funds` goals also have:
 
@@ -26,6 +26,36 @@ To create a new goal, click the plus icon in the top-right of the `Goals` page. 
 ### Goal Options
 
 A goal can be configured with either a specific target date or a monthly contribution target. When you specify one, the other will be calculated automatically based on your current progress.
+
+## Goals with a Budget Category
+
+A `Grow my funds` goal can have its own category. Progress then comes from the transactions in that category instead of account balances, so several goals can share one savings account and each can be budgeted for.
+
+To set one up, check `Track this goal with a budget category` when you create the goal. This can't be turned on for existing goals. Budget Board creates the category under `Goals` and budgets your monthly contribution in it.
+
+- A target amount is required, and progress starts at zero.
+- `Accounts` is optional. Select the account where you keep the money, such as a savings account, not the account you pay from.
+
+### Adding Money
+
+Assign the goal's category to money you put towards the goal.
+
+- **Transfers from another account**: [link the two transactions](./transactions/index.mdx#linking-a-transfer) and give them the goal's category. The transfer counts once. This needs the savings account selected on the goal, otherwise it isn't counted.
+- **Deposits straight into savings**, such as part of a paycheck: assign the category to the deposit. It raises the goal and lowers the amount spent on the goal's budget, because it is new money coming in.
+
+:::warning
+If both sides of a transfer have the goal's category, link them. Otherwise it can count twice.
+:::
+
+### Spending the Money
+
+Use a different category when you spend what you saved. A purchase from another account, such as a credit card, counts as more progress if it has the goal's category.
+
+### Changing or Deleting
+
+Changing the monthly contribution only updates the current month's budget. Renaming the goal also renames its category, unless you gave the category a different name.
+
+The category can't be deleted on its own. Deleting the goal also deletes the category and its budgets in every month. Your transactions are kept, without the category.
 
 ## Tracking Progress
 
@@ -56,7 +86,7 @@ For goals with more than one debt, choose how to pay them off:
 ### What Forecasts Assume
 
 - Interest rates stay the same.
-- Savings: nothing is withdrawn.
+- Savings: nothing is withdrawn. Goals with a budget category don't include interest.
 - Debts: there are no new charges. Debts you aren't targeting keep getting the average paid over the last three complete months.
 - Your usual monthly amount comes from transactions in the last three complete months.
 
@@ -64,6 +94,6 @@ Minimum payments aren't tracked, so check low amounts against your lenders' requ
 
 ## Completing Goals
 
-When you reach your goal, mark it complete by clicking the pencil icon on the goal page, then `Mark as Complete`. Goals are also marked complete automatically during sync if the balances of the associated accounts reach the target amount.
+When you reach your goal, mark it complete by clicking the pencil icon on the goal page, then `Mark as Complete`. Goals are also marked complete automatically during sync when they reach the target amount.
 
 Completed goals appear in the `Completed` section at the bottom of the `Goals` page.

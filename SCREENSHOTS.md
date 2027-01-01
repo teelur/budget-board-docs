@@ -2,7 +2,7 @@
 
 Take these before the v4 release. Each one has a placeholder image in `static/img/release-template/v4.0.0/`.
 
-Use test data only. Settings screens may change if [budget-board#1246](https://github.com/teelur/budget-board/pull/1246) merges, so take them after that is decided.
+Use test data only.
 
 To replace a placeholder, add `<name>.png` to that folder, change `<name>-placeholder.svg` to `<name>.png` in the pages listed, and delete the SVG.
 

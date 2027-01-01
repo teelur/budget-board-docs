@@ -62,18 +62,23 @@ Goal estimates now always include interest, so the `Include interest` option has
 
 See [Goals](/docs/features/goals) for details.
 
+### Goals with a Budget Category
+
+A savings goal can now have its own category. Several goals can share one savings account, and each can be budgeted for. This is optional.
+
+See [Goals with a Budget Category](/docs/features/goals#goals-with-a-budget-category) for details.
+
 ### Usernames
 
 New local accounts sign in with a username, and email is optional. Existing accounts keep signing in the way they did before.
 
 ## Improvements and Fixes
 
+- The budget summary is now split into [Plan and Activity cards](/docs/features/budgets#budget-summary).
+- Settings pages have a new layout, with forms in popups.
 - The transaction trends chart can include projected recurring transactions.
 - Hovering over a trends chart shows the difference from the previous month.
 - Budgets show transactions assigned directly to a parent category in a `No Subcategory` row.
-- Linking a transfer now gives both transactions the same category and date. See [Transactions](/docs/features/transactions#linking-a-transfer).
+- Linking a transfer now keeps the existing category instead of always changing both transactions to `Transfer`. See [Transactions](/docs/features/transactions#linking-a-transfer).
 - Budget Board has a new logo.
 - Database migrations now run automatically, and `AUTO_UPDATE_DB` has been removed.
-- Fixed editing a goal's monthly contribution.
-- Fixed the sidebar briefly appearing on mobile Safari when a page loads.
-- Health checks no longer fill the server log.

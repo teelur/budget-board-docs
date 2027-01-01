@@ -11,6 +11,17 @@ To create a new budget, click the plus icon in the top-right of the `Budgets` pa
   - Child-category budgets are tracked separately and roll up into the parent category's total.
 - **Amount**: Specify the target amount for the budget.
 
+### Parent Budgets
+
+To have a parent budget follow the total of its subcategory budgets, edit the parent budget and turn on `Auto-update to match subcategories`.
+
+- While it's on, the parent amount goes up and down with its subcategories, and you can't type it in.
+- While it's off, the parent is raised if its subcategories exceed it, but never lowered.
+
+It starts on for parent budgets created automatically when you budget a subcategory, unless the category's previous budget has it off. It starts off for parent budgets you add yourself and for budgets created before v3.9.7.
+
+The setting applies to the month you're editing and carries into budgets created for later months. Months that already have budgets don't change. A parent with no subcategory budgets keeps its amount.
+
 ## Tracking Progress
 
 ### Budget Types
@@ -107,12 +118,22 @@ This setting controls when an expense budget changes from green to yellow. For e
 
 ## Budget Summary
 
-At the top of the right column on the `Budgets` page, you'll see a summary for the month:
+The right column of the `Budgets` page summarizes the month in two cards.
 
-- **Total Income**: Combined progress of income budgets for the month.
-- **Total Expenses**: Combined progress of expense budgets for the month.
-- **Unbudgeted**: Net unbudgeted amount (unbudgeted income minus unbudgeted expenses).
-- **Net Cash Flow**: Calculated as Total Income - Total Expenses + Unbudgeted.
+### Plan
+
+- **Income**: Total of your income budgets.
+- **Expenses**: Total of your expense budgets.
+- **Left to budget**: Planned income you haven't budgeted yet. It shows as **Over budgeted** if expenses are higher than income.
+
+Rollover amounts aren't included.
+
+### Activity
+
+- **Received**: Income received against income budgets.
+- **Spent**: Spending against expense budgets.
+- **Unbudgeted**: Unbudgeted income minus unbudgeted spending.
+- **Net Cash Flow**: Received minus spent, plus unbudgeted.
 
 ## Aggregating Budgets
 
